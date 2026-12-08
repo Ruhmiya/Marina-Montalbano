@@ -7,7 +7,7 @@ Je recherche un poste de coordinatrice de projets et opérations en CDI, CDD ou 
 Je prépare le certificat professionnel Google en gestion de projet sur Coursera. Mon certificat Google UX Design, obtenu en octobre 2026, complète ce parcours avec des méthodes pour structurer l’analyse et concevoir des parcours plus fluides.
 
 - [Mon parcours et mes formations](https://marina-montalbano.fr/parcours.html)
-- [Mon CV](https://marina-montalbano.fr/CV_Marina_Montalbano.pdf?v=65c1f3f1)
+- [Mon CV](https://marina-montalbano.fr/CV_Marina_Montalbano.pdf?v=6dc11463)
 - [Mon portfolio UX/UI](https://marina-montalbano.fr/portfolio.html)
 
 ## Structure du portfolio et URL canoniques
