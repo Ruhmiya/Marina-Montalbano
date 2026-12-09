@@ -63,7 +63,7 @@
   text-wrap: balance;
 }
 .direction-hero > div { container-type: inline-size; }
-.direction-hero h1:lang(fr) {
+.direction-hero h1 {
   max-width: 12em;
   font-size: min(var(--direction-title-size), calc(11cqi * var(--text-scale)));
 }
@@ -281,7 +281,7 @@
     padding-block: 1.5rem;
     padding-inline: .875rem;
   }
-  .direction-page .direction-goal-intro p.direction-intro { line-height: 1.45; }
+  .direction-page .direction-goal-intro p.direction-intro { line-height: 1.45; text-align: start; }
   .direction-goal-intro .direction-actions { column-gap: .5rem; }
   .direction-goal-intro .direction-button { padding-inline: .875rem; }
 }
@@ -301,7 +301,7 @@
     align-self: center;
     max-width: none;
   }
-  .direction-hero h1:lang(fr) {
+  .direction-hero h1 {
     font-size: calc(clamp(1.65rem, 6.5vw, 2.4rem) * var(--text-scale));
   }
   .direction-hero h1::after { margin-block: 1rem; }

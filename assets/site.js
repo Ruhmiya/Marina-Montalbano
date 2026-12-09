@@ -56,10 +56,7 @@ function toggleMenu() {
 }
 function checkMobile() {
   const burger = document.getElementById('hamburger');
-  if (window.innerWidth <= 1180) {
-    burger.style.display = 'flex';
-  } else {
-    burger.style.display = 'none';
+  if (getComputedStyle(burger).display === 'none') {
     document.getElementById('mobileMenuOverlay').classList.remove('open');
  document.body.classList.remove('menu-open');document.getElementById('hamburger').setAttribute('aria-expanded','false');
   }
@@ -126,6 +123,7 @@ function applyTextScale(pct) {
   currentTextScalePct = Math.min(150, Math.max(100, pct));
   document.documentElement.style.setProperty('--text-scale', currentTextScalePct / 100);
   document.body.classList.toggle('text-scale-large', currentTextScalePct > 100);
+  checkMobile();
   document.querySelectorAll('.a11y-step-value').forEach(el => el.textContent = currentTextScalePct + '%');
   preferences.setItem('textScale', currentTextScalePct);
 }

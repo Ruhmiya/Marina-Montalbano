@@ -345,7 +345,7 @@ footer { background: var(--navy); padding: 40px 60px; display: flex; flex-direct
 html{scroll-behavior:auto}[hidden]{display:none!important}
 nav{gap:20px;padding:16px 28px}.nav-links{gap:18px}.nav-logo{font-weight:400}
 nav a[aria-current="page"],.mm-item[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;color:var(--blue)}
-.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px}.footer-links a{color:#fff;font-size:14px;line-height:1.6;padding:10px 0}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px}.footer-links a{color:#fff;font-size:calc(14px * var(--text-scale));line-height:1.6;padding:10px 0}
 body.menu-open{overflow:hidden}img{max-width:100%}.mobile-menu-overlay{overscroll-behavior:contain}
 body.high-contrast .footer-links a{color:#FFDD00}
 @media(max-width:1180px){nav{min-height:64px;padding-right:68px}.nav-logo{white-space:normal;max-width:calc(100% - 16px);line-height:1.6}.hero{padding-top:44px}.portfolio{padding-top:44px!important}.hc-sidebar{display:none!important}body.high-contrast.hc-sidebar-open nav{left:0}body.high-contrast.hc-sidebar-open>section,body.high-contrast.hc-sidebar-open>footer,body.high-contrast.hc-sidebar-open>.a11y-statement-bar,body.high-contrast.hc-sidebar-open .portfolio{margin-left:0}}
@@ -389,7 +389,7 @@ body.high-contrast.parcours-page .fil-box,body.high-contrast.parcours-page .meti
 
 @media(min-width:1181px) and (max-width:1450px){
   nav .nav-links{gap:8px!important}
-  nav .nav-links a{font-size:9px!important;letter-spacing:1px!important}
+  nav .nav-links a{font-size:calc(9px * var(--text-scale))!important;letter-spacing:1px!important}
   nav .nav-logo{font-size:14px!important}
 }
 
@@ -543,4 +543,31 @@ nav.nav-green {
 .nav-green .hamburger span { background: #fff; }
 .nav-green :is(.nav-logo, .nav-links a, .language-select, .hamburger, .a11y-menu > .a11y-toggle):focus-visible {
   outline-color: var(--signature-gold-highlight);
+}
+
+/* Shared contrast and enlarged-text navigation fixes. */
+body.high-contrast .nav-cv span,
+body.high-contrast .learning-editorial .learn-feature-copy .learn-links a:first-child span,
+body.studio-portfolio-page.high-contrast .a11y-persistent > .a11y-toggle span { color: #000 !important; }
+
+/* The existing compact menu also serves enlarged text on narrower desktop layouts. */
+@media (min-width: 1181px) and (max-width: 1700px) {
+  body.text-scale-large nav .nav-links { display: none !important; }
+  body.text-scale-large nav .hamburger { display: flex !important; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); flex-direction: column; justify-content: center; align-items: center; gap: 5px; cursor: pointer; padding: 11px; background: none; border: 0; width: 44px; height: 44px; }
+  body.text-scale-large nav .hamburger span { display: block; width: 24px; height: 2px; background: var(--navy); }
+  body.text-scale-large.direction-page nav .hamburger span, body.text-scale-large nav.nav-green .hamburger span { background: #fff; }
+  body.high-contrast.text-scale-large nav .hamburger span { background: #fff; }
+  body.text-scale-large .mobile-menu-overlay { position: fixed; inset: 0; z-index: 350; background: var(--cream); flex-direction: column; padding: 22px 26px 32px; overflow-y: auto; }
+  body.text-scale-large .mm-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; }
+  body.text-scale-large .mm-logo { font-size: calc(12px * var(--text-scale)); }
+  body.text-scale-large .mm-close { background: none; border: 0; font-size: calc(24px * var(--text-scale)); color: var(--navy); cursor: pointer; line-height: 1; padding: 12px; width: 44px; height: 44px; }
+  body.text-scale-large .mm-list { list-style: none; margin-top: 8px; }
+  body.text-scale-large .mm-list li { border-bottom: 1px solid rgba(11,31,74,.08); }
+  body.text-scale-large .mm-item { display: flex; align-items: center; gap: 22px; padding: 22px 4px; color: var(--navy); text-decoration: none; font-size: calc(17px * var(--text-scale)); }
+  body.text-scale-large .mm-item svg { width: 25px; height: 25px; flex-shrink: 0; }
+  body.text-scale-large .mm-item[aria-current="page"] { text-decoration: underline; }
+  body.text-scale-large .mm-lang { margin-top: 30px; }
+  body.text-scale-large .mm-a11y { margin-top: 20px; border-top: 1px solid rgba(11,31,74,.08); padding-top: 20px; }
+  body.text-scale-large .mm-a11y .a11y-toggle { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 4px; font-size: calc(15px * var(--text-scale)); border: 0; }
+  body.text-scale-large .a11y-panel-mobile { position: static; width: 100%; box-shadow: none; margin-top: 8px; padding: 16px; }
 }
