@@ -55,8 +55,8 @@ body.underline-links .studio-link{text-decoration:underline}
 .studio-portfolio-page .studio-project-visual.coming-soon{flex-direction:column;justify-content:center;gap:12px;background:linear-gradient(145deg,#f1e4d3,#fbf9f5 75%);color:var(--signature-gold-text);font-weight:700;text-align:center;font-size:17px}
 .studio-portfolio-page .studio-coming-mark{display:block;font-size:56px;color:var(--signature-gold);line-height:1}
 .studio-portfolio-page .studio-project-copy{position:relative;inset:auto;display:block;flex:1 0 auto;width:100%;padding:24px 28px;background:#fffefa;color:#173b32;transform:none;opacity:1}
-.studio-portfolio-page .studio-project-copy :is(h2,h3){font:600 25px/1.25 'Playfair Display',Georgia,serif;margin:12px 0;color:#183e35}
-.studio-portfolio-page .studio-project-copy p{font-size:15px;line-height:1.7;color:#52665c}
+.studio-portfolio-page .studio-project-copy :is(h2,h3){font:600 calc(25px * var(--text-scale))/1.25 'Playfair Display',Georgia,serif;margin:12px 0;color:#183e35}
+.studio-portfolio-page .studio-project-copy p{font-size:calc(15px * var(--text-scale));line-height:1.7;color:#52665c}
 .studio-portfolio-page .studio-portfolio-cta{max-width:900px;margin:28px auto 0;text-align:center}
 .studio-portfolio-page .studio-coming-page{max-width:920px;margin:0 auto;padding:150px 24px 90px}
 .studio-portfolio-page .studio-coming-card{padding:50px 30px;text-align:center;background:#fffefa;border:1px solid #e5ded2;border-radius:20px;box-shadow:0 12px 35px #233a3010}
@@ -166,3 +166,6 @@ body.underline-links .studio-link{text-decoration:underline}
  .studio-portfolio-page .studio-signature-row{grid-template-columns:1fr;justify-items:center;gap:20px}
  .studio-portfolio-page .studio-closing-portrait{width:160px}
 }
+
+/* Let enlarged card text reflow, including long translated words. */
+.studio-portfolio-page .studio-project-copy :is(h2,h3,p) { max-width: 100%; overflow-wrap: anywhere; }
