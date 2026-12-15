@@ -28,7 +28,10 @@
 .direction-page nav .hamburger span { background: #fff; }
 .direction-page nav :is(.a11y-toggle, .language-select) { background: var(--direction-paper); color: var(--direction-navy); }
 .direction-page nav .language-picker svg { color: var(--signature-gold-highlight); }
-.direction-page #main-content { padding-top: 4rem; }
+.direction-page #main-content { padding-top: 0; }
+/* Keep the header in the page flow while preserving sticky navigation.
+   This also prevents full-page captures from overlaying cards with the header. */
+.direction-page nav { position: sticky; top: 0; }
 .direction-page [id] { scroll-margin-top: 5rem; }
 
 .direction-wrap {
@@ -148,6 +151,8 @@
 .direction-card p { margin-top: .75rem; color: var(--direction-muted); }
 
 .direction-page .direction-experiences p.direction-intro { max-width: 76ch; }
+/* Cards keep their natural height instead of stretching to match the longest text. */
+.direction-experiences .direction-grid { align-items: start; }
 .direction-experiences .direction-card .direction-link,
 #expertise .direction-card .direction-link {
   display: inline-block;
@@ -158,9 +163,24 @@
 @media (min-width: 761px) {
   .direction-experiences .direction-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Desktop: three balanced cards followed by a wide UX/UI feature,
+   instead of four narrow, overly tall columns. */
 @media (min-width: 1181px) {
-  .direction-experiences .direction-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .direction-experiences .direction-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .direction-experiences .direction-card { padding-inline: 1.5rem; }
+  .direction-experiences .direction-card:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .direction-experiences .direction-card:last-child h3,
+  .direction-experiences .direction-card:last-child .direction-link {
+    grid-column: 1 / -1;
+  }
 }
 
 .direction-timeline { margin-top: 1.75rem; list-style: none; }
