@@ -571,3 +571,39 @@ body.studio-portfolio-page.high-contrast .a11y-persistent > .a11y-toggle span { 
   body.text-scale-large .mm-a11y .a11y-toggle { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 4px; font-size: calc(15px * var(--text-scale)); border: 0; }
   body.text-scale-large .a11y-panel-mobile { position: static; width: 100%; box-shadow: none; margin-top: 8px; padding: 16px; }
 }
+
+/* High contrast: keep the Aa control and project text on dark surfaces. */
+body.direction-page.high-contrast nav .a11y-toggle {
+  background: #000;
+  color: #ffdd00 !important;
+}
+
+body.studio-portfolio-page.high-contrast .studio-project-copy,
+body.high-contrast .case-study,
+body.high-contrast .case-study :is(
+  .hero-case, .context-band, .feature-comparison, .design-highlight-grid article,
+  .assu-gallery figure, .finding, .goal-card, .profile, .sitemap article,
+  .sitemap li, .flow-line, .flow-line span, .assu-toggle, .assu-face, .closing
+) {
+  background: #000 !important;
+  color: #fff;
+}
+
+body.high-contrast .case-study :is(strong, .hero-meta b, .hero-disclosure em, figcaption) {
+  color: #fff;
+}
+
+body.studio-portfolio-page.high-contrast .studio-badge,
+body.high-contrast .case-study :is(
+  .intro-tag span:first-child, .hero-disclosure strong, .feature-comparison figcaption,
+  .comparison-arrow, .index, .goal-card h3, .profile .desc, .sitemap h3
+) {
+  background: #ffdd00 !important;
+  color: #000 !important;
+}
+
+body.studio-portfolio-page.high-contrast .studio-link,
+body.studio-portfolio-page.high-contrast .studio-link span,
+body.high-contrast .case-study :is(.hero-link, .feature-copy > a) {
+  color: #ffdd00 !important;
+}
